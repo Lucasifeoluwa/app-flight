@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@plugin '@tailwindcss/forms';
+
+/*
+ * NaijaFlight Design System — see README (design spec) for the rules.
+ * Warm neutrals extracted from reference app; trust-blue primary.
+ * NO gradients. NO card shadows. NO new colors outside this file.
+ */
+
+@theme {
+  --color-dark: #100f0f;
+
+  --animate-shimmer: shimmer 1.3s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -700px 0;
+    }
+    100% {
+      background-position: 700px 0;
+    }
+  }
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border, currentColor);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 15px;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  /* #region  /**=========== Typography (README §4 — the only sizes) =========== */
+  .display {
+    @apply text-2xl leading-8 font-semibold text-foreground;
+  }
+
+  h1,
+  .h1 {
+    @apply text-xl leading-7 font-semibold text-foreground;
+  }
+
+  h2,
+  .h2 {
+    @apply text-[17px] leading-6 font-semibold text-foreground;
+  }
+
+  h3,
+  .h3 {
+    @apply text-[15px] leading-[22px] font-semibold text-foreground;
+  }
+
+  body,
+  .p {
+    @apply text-[15px] leading-[22px] font-normal;
+  }
+
+  .small {
+    @apply text-[13px] leading-[18px] font-normal text-muted-foreground;
+  }
+
+  .caption {
+    @apply text-xs leading-4 font-normal text-muted-foreground;
+  }
+
+  .overline {
+    @apply text-[11px] leading-[14px] font-medium tracking-[0.04em] uppercase text-muted-foreground;
+  }
+
+  .price-lg {
+    @apply text-xl leading-6 font-semibold text-foreground tabular-nums;
+  }
+
+  .price-sm {
+    @apply text-[15px] leading-5 font-semibold text-foreground tabular-nums;
+  }
+  /* #endregion  /**======== Typography =========== */
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: 0.3125rem; /* 5px — buttons, inputs, badges */
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius); /* 8px — cards, panels */
+  --radius-xl: 0.75rem; /* 12px — hero cards, chat input */
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-overlay: 0 4px 16px rgba(16, 15, 15, 0.08); /* the ONLY shadow */
+}
+
+:root {
+  /* Neutrals — warm, extracted from reference app */
+  --background: hsl(60 20% 98%); /* #FBFBF9 */
+  --foreground: hsl(0 3% 6%); /* #100F0F ink */
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(24 10% 20%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(24 10% 20%);
+  --muted: hsl(40 15% 94%);
+  --muted-foreground: hsl(0 1% 44%);
+  --secondary: hsl(40 20% 96%);
+  --secondary-foreground: hsl(24 10% 15%);
+  --accent: hsl(40 20% 96%);
+  --accent-foreground: hsl(24 10% 15%);
+  --border: hsl(40 15% 88%);
+  --input: hsl(40 15% 88%);
+
+  /* Brand — deep forest green (warm, matches the canvas) */
+  --primary: hsl(155 45% 22%); /* #1F513C */
+  --primary-hover: hsl(155 45% 18%);
+  --primary-active: hsl(155 45% 14%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-soft: hsl(150 30% 94%);
+  --primary-soft-foreground: hsl(155 45% 18%);
+  --ring: hsl(155 45% 22%);
+
+  /* Semantic */
+  --success: hsl(162 78% 32%);
+  --success-soft: hsl(162 60% 95%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-soft: hsl(0 86% 97%);
+  --warning: hsl(38 92% 40%);
+  --warning-soft: hsl(38 90% 95%);
+
+  /* Shape */
+  --radius: 0.5rem; /* 8px */
+}

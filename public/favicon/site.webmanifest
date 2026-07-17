@@ -1,0 +1,14 @@
+{
+  "name": "NaijaFlight",
+  "short_name": "NaijaFlight",
+  "icons": [
+    {
+      "src": "/android-chrome-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#1F513C",
+  "background_color": "#FBFBF9",
+  "display": "standalone"
+}
